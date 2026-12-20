@@ -1,67 +1,21 @@
-# nm - NetworkManager Interface for Emacs
+# nm
 
+[![Emacs 30.1+](https://img.shields.io/badge/GNU%20Emacs-30.1%2B-7F5AB6?logo=gnuemacs&logoColor=white)](https://www.gnu.org/software/emacs/)
+[![D-Bus](https://img.shields.io/badge/Linux-NetworkManager%20D--Bus-FCC624?logo=linux&logoColor=111111)](nm-dbus.el)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-theesfeld-FFDD00?logo=buymeacoffee&logoColor=111111)](https://buymeacoffee.com/theesfeld)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-theesfeld-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/theesfeld)
 
-A comprehensive NetworkManager interface for Emacs, providing complete control over network connections via D-Bus API. Manage WiFi, VPN, and network devices directly from Emacs with an intuitive interface.
+a NetworkManager interface for GNU Emacs over D-Bus — manage WiFi, VPNs, devices, and connection profiles without leaving Emacs.
 
-## Features
+i built this so i wouldn't have to pop open `nmtui`, `nmcli`, or a desktop applet just to switch WiFi networks or toggle a WireGuard/OpenVPN tunnel on Linux. everything talks straight to NetworkManager's D-Bus API and renders in sortable `tabulated-list-mode` buffers with an optional modeline indicator.
 
-- **Complete NetworkManager Control**: Full D-Bus API integration
-- **WiFi Management**: Scan, connect, disconnect, and manage WiFi networks
-- **VPN Support**: OpenVPN, WireGuard, L2TP, and more
-- **Device Management**: Control network interfaces and their states
-- **Connection Profiles**: Create, edit, and manage network connections
-- **Interactive UI**: User-friendly interface with real-time updates
-- **Tabulated List UI**: Enhanced sortable table views for WiFi, connections, and devices
-- **Connection Editor**: Create and edit connections with interactive forms
-- **Modeline Indicator**: Optional modeline display with customizable icons
-- **Auto-refresh**: Automatic status updates with configurable interval
-- **Security**: Support for WPA/WPA2/WPA3 and various VPN protocols
-- **Notifications**: Desktop notifications for network state changes
-- **Export/Import**: Backup and restore connection profiles
-- **which-key Support**: Enhanced keybinding discovery with which-key integration
+## what it does
 
-## Recent Enhancements
-
-### Version 0.4.0 - Major UI Overhaul
-
-This version introduces significant improvements to the user interface and experience:
-
-#### Tabulated Interface
-- Complete migration from text-based UI to `tabulated-list-mode` for all views
-- Consistent, sortable columns with proper alignment
-- Better keyboard navigation and standard Emacs list interactions
-
-#### Visual Enhancements
-- **Color-coded signal strength indicators**:
-  - Excellent (75-100%): Green, bold
-  - Good (50-74%): Lime green
-  - Fair (25-49%): Yellow
-  - Poor (0-24%): Orange red
-- **Security indicators**: Open networks shown in red
-- **Device state colors**: Connected (green), disconnected (gray), unavailable (red)  
-- **Active connection highlighting**: Active connections shown in green
-
-#### New Dashboard View
-- Comprehensive overview accessible via `C-c N u`
-- Shows system state, connectivity, and active connections
-- Quick access to all NetworkManager functions
-- Real-time status updates
-
-#### Enhanced Modeline
-- New tooltips showing connection details on hover
-- Customizable display format: icon-only, text-only, or icon-and-text
-- Improved formatting for all connection types
-
-#### Interactive Elements
-- Clickable buttons in connections list for New/Edit/Delete actions
-- Better integration with mouse interactions
-- Improved keyboard shortcuts across all modes
-
-#### Auto-refresh Improvements
-- Proper timer management for all tabulated modes
-- Automatic cleanup when buffers are killed
-- Configurable refresh intervals
+- **WiFi**: scan, connect, disconnect, and manage saved networks (WPA/WPA2/WPA3) with color-coded signal strength
+- **VPNs & devices**: toggle OpenVPN, WireGuard, L2TP, and inspect or control network interfaces
+- **profiles & dashboard**: create, edit, back up, and restore connection profiles, plus a quick status dashboard (`C-c N u`)
+- **native Emacs UI**: sortable `tabulated-list-mode` views, optional modeline status indicator, desktop notifications, auto-refresh, and `which-key` support
 
 ## Requirements
 
